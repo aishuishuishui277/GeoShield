@@ -1,0 +1,7 @@
+[Unit]
+Description=Check native Google IP correction cases
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/geoshield-research/official/google_workflow.py round --settings /var/lib/geoshield-research/google-settings.json

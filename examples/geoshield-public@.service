@@ -1,0 +1,7 @@
+[Unit]
+Description=GeoShield public Google activity for native task %i
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/geoshield-public/geoshield recovery public-activity --db /var/lib/geoshield-trial/native.db --config /opt/geoshield-trial/config.json --id %i

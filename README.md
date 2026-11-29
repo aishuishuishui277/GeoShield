@@ -1,6 +1,8 @@
 # GeoShield
 
-v1.1.0 新增独立的原生维护实验、评分记录及外部纠偏工作流。操作方法和真实提交边界见[研究与纠偏手册](docs/RESEARCH.md)。本地验收版本，生产部署沿用 v1.0。
+**v1.1.0** 为已确认异常的日本原生地址提供独立的公开访问维护任务。每个地址族按各自任务每 1200 秒执行一轮，无需 Google 账号。每轮最多五次 GET：东京站的 Google Search 和 Maps 搜索、日本版 News、Google About、连通性检查。程序另行记录前后公网回显、Variations 和 YouTube Music 地域。日志分别统计公开访问、独立观察和正式纠偏提交。连续访问能否缩短原生 IP 异常时间仍待长期观察。[部署、暂停和卸载](docs/PUBLIC-ACTIVITY.md)
+
+两台日本 VPS 的三个常驻计时器均已在真实原生路径上自动触发。首轮合计发出 15 次公开访问、12 次独立观察，正式纠偏提交为 0。IPv6 专用节点保留 IPv6 DNS 和系统级 IPv4 禁出。正式申诉保留独立工作流。[纠偏工作流](docs/GOOGLE-CORRECTION.md)
 
 GeoShield 帮助 VPS 用户在 Google 产品把原生 IP 判断为错误地区时继续使用受影响的服务，同时按地址族跟踪原生 IP 的变化。v1.0.0 已在两台日本 Linux VPS 上运行，并用 Android FlClash 验证了独立入口。[English](README.en.md)
 

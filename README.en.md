@@ -1,5 +1,9 @@
 # GeoShield
 
+**v1.1.0** adds an account-free public activity timer for affected Japanese native addresses. Each address-family task runs every 1,200 seconds. It sends up to five GETs covering Tokyo Station in Google Search and Maps, Japanese Google News, Google About and a connectivity check. Native IP echoes, Chrome Variations and YouTube Music are recorded separately. The journal counts public visits, observations and formal correction submissions independently.
+
+Three persistent timers fired automatically on two Japanese VPS hosts. Their first runs produced 15 public visits, 12 observations and zero formal submissions. The IPv6-only host used IPv6 DNS and denied IPv4 egress. Whether this activity shortens long-term misclassification remains unproven. [Install, pause or remove the timer](docs/PUBLIC-ACTIVITY.md) · [Separate correction workflow](docs/GOOGLE-CORRECTION.md)
+
 GeoShield monitors product-specific IP region mismatches and keeps selected HTTPS services available through verified exits. Its recovery worker observes the original public address independently of client routing. [中文使用说明](README.md)
 
 **Full protection.** Bind the native IPv4 and IPv6 probes, configure the target country and a verified WARP or owned standby, and point a client at the authenticated CONNECT entry. The embedded Google domain list selects protected traffic. Other supported sites use native egress.

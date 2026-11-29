@@ -85,14 +85,14 @@ def correction(db,a,t):
     state,attempts=row
     key=t["ID"]
     if a.action in ("reported","receipt","reply"):
-        if a.action=="reported" and state in ("REPORTED","RECEIPT","REPLY"): return {"state":state}
-        if a.action=="reply" and state not in ("REPORTED","RECEIPT","REPLY"):raise ValueError("no existing case")
+        if a.action=="reported" and state in ("REPORTED","RECEIPT","REPLY","SENDING","OUTCOME_UNKNOWN","FORM_SUBMITTED","ACKNOWLEDGED","SENT_PENDING"): return {"state":state}
+        if a.action=="reply" and state not in ("REPORTED","RECEIPT","REPLY","FORM_SUBMITTED","ACKNOWLEDGED","SENT_PENDING"):raise ValueError("no existing case")
         info={"operator_note":a.note}
         if a.action!="reported":info.update(proof(a.file))
         if not a.note:raise ValueError("describe the operator evidence and scope")
         new={"reported":"REPORTED","receipt":"RECEIPT","reply":"REPLY"}[a.action]
         event(db,key,ch,new,info);return {"state":new}
-    if state in ("REPORTED","RECEIPT","REPLY","SENDING","OUTCOME_UNKNOWN") or (ch=="google" and t.get("Submitted")):
+    if state in ("REPORTED","RECEIPT","REPLY","SENDING","OUTCOME_UNKNOWN","FORM_SUBMITTED","ACKNOWLEDGED","SENT_PENDING","CHANNEL_REJECTED") or (ch=="google" and t.get("Submitted")):
         raise ValueError("existing submission or uncertain outcome; reconcile evidence before further action")
     check_binding(a,t)
     if t["State"] in ("PAUSED","RECOVERED") or not t["Incidents"]:raise ValueError("task not active")

@@ -143,6 +143,13 @@ func recoveryCLI(ctx context.Context, args []string, out io.Writer) error {
 		return errors.New("specify an existing task --id")
 	}
 	switch action {
+	case "public-activity":
+		if task.Target != "JP" || task.PausedExperiments["B"] {
+			return errors.New("public JP activity requires an unpaused JP experiment")
+		}
+		return w.research(ctx, *task, "public-activity", out)
+	case "research-score":
+		return w.research(ctx, *task, "iplark", out)
 	case "research-sample":
 		return w.research(ctx, *task, "", out)
 	case "portal-check":

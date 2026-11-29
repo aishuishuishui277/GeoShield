@@ -1,0 +1,11 @@
+{
+  "run": "google-correction",
+  "config": "/opt/geoshield-trial/config.json",
+  "native_db": "/var/lib/geoshield-trial/native.db",
+  "binary": "/opt/geoshield-research/official/geoshield",
+  "ledger": "/var/lib/geoshield-research/research.db",
+  "authorized": [
+    "2001:db8::12"
+  ],
+  "anonymous_form": false
+}
