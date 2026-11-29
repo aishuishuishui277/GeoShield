@@ -42,7 +42,7 @@ func (w *recWorker) material(t recoveryTask, kind string) string {
 }
 func recoveryCLI(ctx context.Context, args []string, out io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("recovery run|status|report|history|prepare|submitted|pause|resume|authority")
+		return errors.New("recovery run|maintain|public-activity|status|report|history|prepare|submitted|pause|resume|authority")
 	}
 	action := args[0]
 	f := flag.NewFlagSet("recovery "+action, flag.ContinueOnError)
@@ -53,9 +53,14 @@ func recoveryCLI(ctx context.Context, args []string, out io.Writer) error {
 	kind := f.String("kind", "google", "google or operator")
 	file := f.String("out", "", "local draft path")
 	date := f.String("date", "", "actual user-confirmed submission YYYY-MM-DD")
-	once := f.Bool("once", false, "one observation round")
+	once := f.Bool("once", false, "one observation or maintenance round")
 	asJSON := f.Bool("json", false, "JSON output")
 	poolDB := f.String("pool-db", "", "optional sandbox database path for committed return events")
+	module := f.String("module", "auto", "maintenance module: auto, google, or trust")
+	interval := f.Int("interval", 0, "override maintenance interval in seconds (default 1200)")
+	jitter := f.Int("jitter", -1, "override maintenance random delay in seconds (default 180; 0 disables)")
+	noJitter := f.Bool("no-jitter", false, "disable random slot delay for maintain")
+	lockPath := f.String("lock", "", "override anti-overlap lock file path for maintain")
 	if e := f.Parse(args[1:]); e != nil {
 		return e
 	}
@@ -69,6 +74,15 @@ func recoveryCLI(ctx context.Context, args []string, out io.Writer) error {
 	w, e := recoveryWorker(c, *db)
 	if e != nil {
 		return e
+	}
+	if action == "maintain" {
+		if *interval < 0 || (*interval > 0 && *interval < 60) {
+			return errors.New("maintain --interval must be at least 60 seconds")
+		}
+		if *jitter < -1 {
+			return errors.New("maintain --jitter must be nonnegative")
+		}
+		return w.maintainLoop(ctx, *id, *module, *once, *interval, *jitter, *noJitter, *lockPath, out)
 	}
 	if action == "run" {
 		for {

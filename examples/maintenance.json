@@ -1,0 +1,88 @@
+{
+  "Outlets": [
+    {
+      "Name": "jp-v4",
+      "Kind": "direct",
+      "Role": "native",
+      "Family": 4,
+      "Source": "192.0.2.10",
+      "Interface": "eth0",
+      "ExpectedIP": "192.0.2.10",
+      "Country": "JP"
+    },
+    {
+      "Name": "jp-v6",
+      "Kind": "direct",
+      "Role": "native",
+      "Family": 6,
+      "Source": "2001:db8::10",
+      "Interface": "eth0",
+      "ExpectedIP": "2001:db8::10",
+      "Country": "JP"
+    }
+  ],
+  "Probes": [
+    {
+      "Name": "Chrome Variations country",
+      "URL": "https://clientservices.googleapis.com/chrome-variations/seed?osname=linux&channel=stable",
+      "Kind": "variations-country"
+    },
+    {
+      "Name": "YouTube Music region page",
+      "URL": "https://music.youtube.com/",
+      "Kind": "youtube-music"
+    },
+    {
+      "Name": "YouTube country",
+      "URL": "https://www.youtube.com/premium",
+      "Kind": "youtube-region"
+    }
+  ],
+  "EchoBefore": "https://api64.ipify.org",
+  "EchoAfter": "https://www.cloudflare.com/cdn-cgi/trace",
+  "TimeoutSeconds": 8,
+  "IntervalSeconds": 1800,
+  "ConfirmRounds": 2,
+  "RecoveryRounds": 2,
+  "RecoverySeconds": 900,
+  "Metadata": false,
+  "Recovery": {
+    "Node": "my-jp",
+    "Target": "JP",
+    "Products": [
+      "Chrome Variations country",
+      "YouTube Music region page"
+    ],
+    "Experiments": [
+      "A",
+      "B"
+    ],
+    "IntervalSeconds": 21600,
+    "ConfirmRounds": 2,
+    "StableRounds": 3,
+    "StableSeconds": 86400,
+    "AuthoritySeconds": 86400,
+    "Maintenance": {
+      "Enabled": true,
+      "IntervalSeconds": 1200,
+      "JitterSeconds": 180,
+      "StepMinSeconds": 3,
+      "StepMaxSeconds": 8,
+      "GoogleEnabled": true,
+      "TrustEnabled": true,
+      "GoogleWeight": 70,
+      "GoogleMinActions": 5,
+      "GoogleMaxActions": 8,
+      "TrustMinActions": 3,
+      "TrustMaxActions": 6,
+      "CenterLat": 35.681236,
+      "CenterLon": 139.767125,
+      "CoordJitterDeg": 0.04,
+      "Locale": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Language": "ja",
+      "FollowRedirects": true,
+      "MaxRedirects": 3,
+      "RotateUserAgent": true
+    }
+  }
+}

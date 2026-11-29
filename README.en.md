@@ -1,8 +1,8 @@
 # GeoShield
 
-**v1.1.0** adds an account-free public activity timer for affected Japanese native addresses. Each address-family task runs every 1,200 seconds. It sends up to five GETs covering Tokyo Station in Google Search and Maps, Japanese Google News, Google About and a connectivity check. Native IP echoes, Chrome Variations and YouTube Music are recorded separately. The journal counts public visits, observations and formal correction submissions independently.
+**v1.2.0** adds a clean-room Go **20-minute periodic active maintenance engine** (`geoshield recovery maintain`, MIT licensed) with a built-in daemon and systemd timer templates, `flock` anti-overlap locking, random slot jitter (0–180s), strict native IPv4/IPv6 source binding (aborting immediately on echo mismatch with zero default-route fallback), weighted Google / Trust public activity modules (default 70/30, city-center coordinate jitter in Maps queries, local Search/News/204, bound redirect following, rotating browser UA and regional `Accept-Language`, and HTTP 429 / unusual-traffic circuit breaking), followed by isolated Chrome Variations / YouTube Music / YouTube region probes. [Active maintenance guide](docs/ACTIVE-MAINTENANCE.md) · [Example config](examples/maintenance.json)
 
-Three persistent timers fired automatically on two Japanese VPS hosts. Their first runs produced 15 public visits, 12 observations and zero formal submissions. The IPv6-only host used IPv6 DNS and denied IPv4 egress. Whether this activity shortens long-term misclassification remains unproven. [Install, pause or remove the timer](docs/PUBLIC-ACTIVITY.md) · [Separate correction workflow](docs/GOOGLE-CORRECTION.md)
+**v1.1.0** retains the standalone `public-activity` command and separate formal correction workflow. [Legacy public-activity guide](docs/PUBLIC-ACTIVITY.md) · [Separate correction workflow](docs/GOOGLE-CORRECTION.md)
 
 GeoShield monitors product-specific IP region mismatches and keeps selected HTTPS services available through verified exits. Its recovery worker observes the original public address independently of client routing. [中文使用说明](README.md)
 

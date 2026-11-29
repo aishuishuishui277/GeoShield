@@ -1,0 +1,14 @@
+[Unit]
+Description=GeoShield 20-minute periodic active maintenance daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+UMask=0077
+ExecStart=/opt/geoshield/geoshield recovery maintain --config /opt/geoshield-trial/config.json --db /var/lib/geoshield-trial/native.db --interval 1200 --jitter 180
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,8 +1,8 @@
 # GeoShield
 
-**v1.1.0** 为已确认异常的日本原生地址提供独立的公开访问维护任务。每个地址族按各自任务每 1200 秒执行一轮，无需 Google 账号。每轮最多五次 GET：东京站的 Google Search 和 Maps 搜索、日本版 News、Google About、连通性检查。程序另行记录前后公网回显、Variations 和 YouTube Music 地域。日志分别统计公开访问、独立观察和正式纠偏提交。连续访问能否缩短原生 IP 异常时间仍待长期观察。[部署、暂停和卸载](docs/PUBLIC-ACTIVITY.md)
+**v1.2.0** 内置了 Go 洁净室实现的 **20 分钟周期性主动维护引擎**（`geoshield recovery maintain`，MIT 许可）：支持常驻守护进程或 systemd 20 分钟定时器、Linux `flock` 防重叠锁、0–180 秒随机时隙抖动、严格原生 IPv4/IPv6 源地址绑定（失配立即中止，绝不回退默认路由）、70/30 加权 Google / Trust 公开活跃访问（含部署城市坐标随机偏移的 Maps 查询、本地 Search/News/204、重定向跟随、浏览器 UA 与区域语言轮换及 429/异常流量熔断），以及物理隔离的后置 Variations / YouTube Music / YouTube 地域探测。[主动维护配置与部署](docs/ACTIVE-MAINTENANCE.md) · [示例配置](examples/maintenance.json)
 
-两台日本 VPS 的三个常驻计时器均已在真实原生路径上自动触发。首轮合计发出 15 次公开访问、12 次独立观察，正式纠偏提交为 0。IPv6 专用节点保留 IPv6 DNS 和系统级 IPv4 禁出。正式申诉保留独立工作流。[纠偏工作流](docs/GOOGLE-CORRECTION.md)
+**v1.1.0** 保留原有独立的 `public-activity` 公开访问任务与独立申诉工作流。[公开访问实验说明](docs/PUBLIC-ACTIVITY.md) · [纠偏工作流](docs/GOOGLE-CORRECTION.md)
 
 GeoShield 帮助 VPS 用户在 Google 产品把原生 IP 判断为错误地区时继续使用受影响的服务，同时按地址族跟踪原生 IP 的变化。v1.0.0 已在两台日本 Linux VPS 上运行，并用 Android FlClash 验证了独立入口。[English](README.en.md)
 

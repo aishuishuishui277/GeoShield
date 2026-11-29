@@ -22,6 +22,8 @@ type Outlet struct {
 type Probe struct {
 	Fixture                                                                 bool   `json:",omitempty"`
 	ClientIPPath                                                            string `json:",omitempty"`
+	UserAgent                                                               string `json:",omitempty"`
+	AcceptLanguage                                                          string `json:",omitempty"`
 	Name, URL, Kind, Method, Body, Header, SecretEnv, SuccessPath, Contains string
 }
 type Config struct {

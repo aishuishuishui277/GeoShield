@@ -25,6 +25,7 @@ type Evidence struct {
 	BodyRead                                int64  `json:",omitempty"`
 	Level                                   string `json:",omitempty"`
 	Fixture                                 bool   `json:",omitempty"`
+	RawLocation                             string `json:"-"`
 	Name, Endpoint, Started, Status, Detail string
 	Stages                                  map[string]string
 	Local, Peer, Destination, Location      string
@@ -166,11 +167,18 @@ func (r route) fetch(parent context.Context, p Probe) (ev Evidence) {
 		ev.Detail = "invalid request"
 		return
 	}
-	req.Header.Set("User-Agent", "GeoShield/1.1.0")
+	req.Header.Set("User-Agent", "GeoShield/1.2.0")
 	if p.Kind == "youtube-music" {
 		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 	}
-	req.Header.Set("Accept-Language", "en")
+	if p.UserAgent != "" {
+		req.Header.Set("User-Agent", p.UserAgent)
+	}
+	lang := "en"
+	if p.AcceptLanguage != "" {
+		lang = p.AcceptLanguage
+	}
+	req.Header.Set("Accept-Language", lang)
 	req.Header.Set("Accept-Encoding", "identity")
 	if p.Body != "" {
 		req.Header.Set("Content-Type", "application/json")
@@ -327,6 +335,7 @@ func (r route) fetch(parent context.Context, p Probe) (ev Evidence) {
 	ev.Code = resp.StatusCode
 	ev.Stages["http"] = "ok"
 	if loc, e := resp.Location(); e == nil {
+		ev.RawLocation = loc.String()
 		ev.Location = loc.Scheme + "://" + loc.Hostname() + loc.EscapedPath()
 	}
 	if p.Kind == "variations-country" {

@@ -1,0 +1,8 @@
+[Unit]
+Description=GeoShield periodic active maintenance oneshot for task %i
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/geoshield/geoshield recovery maintain --config /opt/geoshield-trial/config.json --db /var/lib/geoshield-trial/native.db --id %i --once

@@ -1,0 +1,10 @@
+[Unit]
+Description=GeoShield 20-minute active maintenance timer for task %i
+
+[Timer]
+OnCalendar=*-*-* *:00,20,40:00 UTC
+RandomizedDelaySec=120
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

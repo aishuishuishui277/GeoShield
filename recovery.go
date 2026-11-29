@@ -22,6 +22,7 @@ type RecoveryPolicy struct {
 	ProviderCountry, ProviderReference                                            string
 	Products, Experiments                                                         []string
 	IntervalSeconds, ConfirmRounds, StableRounds, StableSeconds, AuthoritySeconds int
+	Maintenance                                                                   *MaintenancePolicy `json:",omitempty"`
 }
 type productTrack struct {
 	PendingRestriction                         bool
@@ -106,6 +107,9 @@ func recoveryWorker(c Config, db string) (*recWorker, error) {
 		if !slices.Contains([]string{"A", "B", "C", "D", "E"}, name) {
 			return nil, fmt.Errorf("unknown experiment %q", name)
 		}
+	}
+	if err := validateMaintenancePolicy(p.Maintenance); err != nil {
+		return nil, err
 	}
 	w := &recWorker{c: c, p: p, db: db, routeFor: func(o Outlet) route { return route{out: o, timeout: c.timeout()} }}
 	return w, nil
