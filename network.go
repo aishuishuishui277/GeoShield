@@ -22,6 +22,7 @@ import (
 )
 
 type Evidence struct {
+	BodyRead                                int64  `json:",omitempty"`
 	Level                                   string `json:",omitempty"`
 	Fixture                                 bool   `json:",omitempty"`
 	Name, Endpoint, Started, Status, Detail string
@@ -165,7 +166,7 @@ func (r route) fetch(parent context.Context, p Probe) (ev Evidence) {
 		ev.Detail = "invalid request"
 		return
 	}
-	req.Header.Set("User-Agent", "GeoShield/1.0.0")
+	req.Header.Set("User-Agent", "GeoShield/1.1.0")
 	if p.Kind == "youtube-music" {
 		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 	}
@@ -314,6 +315,7 @@ func (r route) fetch(parent context.Context, p Probe) (ev Evidence) {
 		fail("http", e)
 		return
 	}
+	ev.Stages["request_write"] = "complete"
 	headerReader := &io.LimitedReader{R: conn, N: 128 * 1024}
 	resp, e := http.ReadResponse(bufio.NewReader(headerReader), req)
 	if e != nil {
@@ -345,6 +347,7 @@ func (r route) fetch(parent context.Context, p Probe) (ev Evidence) {
 	}
 	const limit = 512 * 1024
 	body, e := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+	ev.BodyRead = int64(len(body))
 	if e != nil {
 		fail("http", e)
 		return

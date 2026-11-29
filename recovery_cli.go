@@ -143,6 +143,10 @@ func recoveryCLI(ctx context.Context, args []string, out io.Writer) error {
 		return errors.New("specify an existing task --id")
 	}
 	switch action {
+	case "research-sample":
+		return w.research(ctx, *task, "", out)
+	case "portal-check":
+		return w.research(ctx, *task, *kind, out)
 	case "history":
 		return recTx(*db, false, func(tx *bolt.Tx) error {
 			root := tx.Bucket([]byte("recovery-history-v1"))

@@ -154,7 +154,7 @@ func (a runner) cycle(ctx context.Context, cmd, name string, all bool, emit func
 	return nil
 }
 
-const usage = "geoshield 1.0.0 | recovery | pool-report | sandbox | scan | outlets | test --outlet NAME / --all | status | diagnose | history | monitor | report | example | version\nOptions after command: --config FILE --db FILE --json --limit N --once"
+const usage = "geoshield 1.1.0 | recovery | pool-report | sandbox | scan | outlets | test --outlet NAME / --all | status | diagnose | history | monitor | report | example | version\nOptions after command: --config FILE --db FILE --json --limit N --once"
 
 func run(ctx context.Context, args []string, w io.Writer) error {
 	if len(args) == 0 || args[0] == "--help" || args[0] == "help" {
@@ -164,7 +164,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	cmd := args[0]
 	enc := json.NewEncoder(w)
 	if cmd == "version" {
-		fmt.Fprintln(w, "GeoShield 1.0.0")
+		fmt.Fprintln(w, "GeoShield 1.1.0")
 		return nil
 	}
 	if cmd == "example" {

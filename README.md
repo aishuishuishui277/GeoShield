@@ -1,5 +1,7 @@
 # GeoShield
 
+v1.1.0 新增独立的原生维护实验、评分记录及外部纠偏工作流。操作方法和真实提交边界见[研究与纠偏手册](docs/RESEARCH.md)。本地验收版本，生产部署沿用 v1.0。
+
 GeoShield 帮助 VPS 用户在 Google 产品把原生 IP 判断为错误地区时继续使用受影响的服务，同时按地址族跟踪原生 IP 的变化。v1.0.0 已在两台日本 Linux VPS 上运行，并用 Android FlClash 验证了独立入口。[English](README.en.md)
 
 | 使用模式 | 适用场景 | 运行方式 |

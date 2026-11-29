@@ -1,0 +1,7 @@
+[Unit]
+Description=GeoShield due native research experiments
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/geoshield-research/research.py tick --binary /opt/geoshield-research/geoshield --config /opt/geoshield-trial/config.json --native-db /var/lib/geoshield-trial/native.db --ledger /var/lib/geoshield-research/research.db

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check scheduled GeoShield experiments
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+Unit=geoshield-research.service
+[Install]
+WantedBy=timers.target
