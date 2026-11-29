@@ -1,0 +1,9 @@
+{
+  "NativeOutlets": [
+    "jp-v4",
+    "jp-v6"
+  ],
+  "Domains": {
+    "geosite:google": "YouTube Music region page"
+  }
+}

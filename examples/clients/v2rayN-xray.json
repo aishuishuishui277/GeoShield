@@ -1,0 +1,56 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 18762,
+      "protocol": "socks",
+      "settings": {
+        "auth": "password",
+        "accounts": [
+          {
+            "user": "trial",
+            "pass": "REPLACE_LOCAL_PASSWORD"
+          }
+        ],
+        "udp": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "GeoShield",
+      "protocol": "http",
+      "settings": {
+        "servers": [
+          {
+            "address": "127.0.0.1",
+            "port": 18760,
+            "users": [
+              {
+                "user": "geo",
+                "pass": "REPLACE_GEOSHIELD_PASSWORD"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "deny",
+      "protocol": "blackhole"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "network": "udp",
+        "outboundTag": "deny"
+      }
+    ]
+  }
+}

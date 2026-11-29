@@ -1,0 +1,157 @@
+{
+  "SuspectRounds": 2,
+  "SuspectIntervalSeconds": 1800,
+  "Outlets": [
+    {
+      "Name": "jp-v4",
+      "Kind": "direct",
+      "Role": "native",
+      "Family": 4,
+      "Source": "192.0.2.10",
+      "Interface": "eth0",
+      "ExpectedIP": "192.0.2.10",
+      "Country": "JP"
+    },
+    {
+      "Name": "jp-v6",
+      "Kind": "direct",
+      "Role": "native",
+      "Family": 6,
+      "Source": "2001:db8::10",
+      "Interface": "eth0",
+      "ExpectedIP": "2001:db8::10",
+      "Country": "JP"
+    },
+    {
+      "Name": "warp4",
+      "Family": 4,
+      "Role": "candidate",
+      "Kind": "warp",
+      "Country": "JP",
+      "ProxyEnv": "GS_WARP_PROXY"
+    },
+    {
+      "Name": "warp6",
+      "Family": 6,
+      "Role": "candidate",
+      "Kind": "warp",
+      "Country": "JP",
+      "ProxyEnv": "GS_WARP_PROXY"
+    }
+  ],
+  "Probes": [
+    {
+      "Name": "YouTube video metadata",
+      "URL": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DM7lc1UVf-VE&format=json",
+      "Kind": "oembed",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube Music region page",
+      "URL": "https://music.youtube.com/",
+      "Kind": "youtube-music",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Chrome Variations country",
+      "URL": "https://clientservices.googleapis.com/chrome-variations/seed?osname=linux&channel=stable",
+      "Kind": "variations-country",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Cloudflare trace",
+      "URL": "https://www.cloudflare.com/cdn-cgi/trace",
+      "Kind": "trace",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    }
+  ],
+  "EchoBefore": "https://api64.ipify.org",
+  "EchoAfter": "https://www.cloudflare.com/cdn-cgi/trace",
+  "TimeoutSeconds": 8,
+  "IntervalSeconds": 900,
+  "ConfirmRounds": 2,
+  "RecoveryRounds": 2,
+  "RecoverySeconds": 900,
+  "Metadata": false,
+  "GeofeedFile": "",
+  "HistoryLimit": 160,
+  "Recovery": {
+    "Node": "jp",
+    "Target": "JP",
+    "Products": [
+      "Chrome Variations country",
+      "YouTube Music region page"
+    ],
+    "Experiments": [
+      "A",
+      "D"
+    ],
+    "IntervalSeconds": 21600,
+    "ConfirmRounds": 2,
+    "StableRounds": 3,
+    "StableSeconds": 86400,
+    "AuthoritySeconds": 86400,
+    "AuthorityOutlet": "jp-v4",
+    "DraftDirectory": "/var/lib/geoshield-trial/drafts"
+  },
+  "Sandbox": {
+    "Primary": "jp-v4",
+    "Operations": [
+      "YouTube Music region page",
+      "YouTube video metadata"
+    ],
+    "Pool": {
+      "Mode": "strict",
+      "Target": "JP",
+      "Groups": [
+        [
+          "YouTube Music region page",
+          "YouTube video metadata"
+        ]
+      ],
+      "ReturnToPrimary": true,
+      "RecoveryRounds": 3,
+      "RecoverySeconds": 86400,
+      "RecoveryGate": "/var/lib/geoshield-trial/native.db.gate.json",
+      "RecoveryNode": "jp"
+    },
+    "Client": {
+      "Socket": "/run/geoshield-trial-entry/client.sock",
+      "PasswordFile": "/var/lib/geoshield-trial/client.password",
+      "Domains": {
+        "geosite:google": "YouTube Music region page"
+      },
+      "NativeOutlets": [
+        "jp-v4",
+        "jp-v6"
+      ]
+    },
+    "Health": {
+      "BasicSeconds": 30,
+      "BusinessSeconds": 90,
+      "StandbySeconds": 300,
+      "RegionSeconds": 900,
+      "RecheckSeconds": 30
+    }
+  }
+}

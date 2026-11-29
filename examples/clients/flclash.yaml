@@ -1,0 +1,31 @@
+{
+  "mixed-port": 18762,
+  "bind-address": "127.0.0.1",
+  "allow-lan": false,
+  "mode": "rule",
+  "tun": {
+    "enable": false
+  },
+  "dns": {
+    "enable": false
+  },
+  "authentication": [
+    "trial:REPLACE_LOCAL_PASSWORD"
+  ],
+  "proxies": [
+    {
+      "name": "GeoShield",
+      "type": "http",
+      "server": "127.0.0.1",
+      "port": 18760,
+      "username": "geo",
+      "password": "REPLACE_GEOSHIELD_PASSWORD",
+      "tls": false,
+      "udp": false
+    }
+  ],
+  "rules": [
+    "NETWORK,UDP,REJECT",
+    "MATCH,GeoShield"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "SuspectRounds": 2,
+  "SuspectIntervalSeconds": 1800,
+  "Outlets": [
+    {
+      "Name": "panstar-v6",
+      "Kind": "direct",
+      "Role": "native",
+      "Family": 6,
+      "Source": "2001:db8::20",
+      "Interface": "eth0",
+      "ExpectedIP": "2001:db8::20",
+      "Country": "JP"
+    }
+  ],
+  "Probes": [
+    {
+      "Name": "YouTube video metadata",
+      "URL": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DM7lc1UVf-VE&format=json",
+      "Kind": "oembed",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube Music region page",
+      "URL": "https://music.youtube.com/",
+      "Kind": "youtube-music",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Chrome Variations country",
+      "URL": "https://clientservices.googleapis.com/chrome-variations/seed?osname=linux&channel=stable",
+      "Kind": "variations-country",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Cloudflare trace",
+      "URL": "https://www.cloudflare.com/cdn-cgi/trace",
+      "Kind": "trace",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    }
+  ],
+  "EchoBefore": "https://api64.ipify.org",
+  "EchoAfter": "https://www.cloudflare.com/cdn-cgi/trace",
+  "TimeoutSeconds": 8,
+  "IntervalSeconds": 600,
+  "ConfirmRounds": 2,
+  "RecoveryRounds": 2,
+  "RecoverySeconds": 900,
+  "Metadata": false,
+  "GeofeedFile": "",
+  "HistoryLimit": 160,
+  "Recovery": {
+    "Node": "panstar",
+    "Target": "JP",
+    "Products": [
+      "Chrome Variations country",
+      "YouTube Music region page"
+    ],
+    "Experiments": [
+      "A",
+      "D"
+    ],
+    "IntervalSeconds": 21600,
+    "ConfirmRounds": 2,
+    "StableRounds": 3,
+    "StableSeconds": 86400,
+    "AuthoritySeconds": 86400,
+    "AuthorityOutlet": "panstar-v6",
+    "DraftDirectory": "/var/lib/geoshield-trial/drafts"
+  },
+  "PeerGroup": "geoshield-link"
+}

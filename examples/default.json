@@ -1,0 +1,129 @@
+{
+  "SuspectRounds": 2,
+  "SuspectIntervalSeconds": 1800,
+  "Outlets": [
+    {
+      "Name": "native4",
+      "Role": "native",
+      "Kind": "direct",
+      "Family": 4,
+      "Interface": "",
+      "Source": "",
+      "Proxy": "",
+      "ProxyEnv": "",
+      "ExpectedIP": "",
+      "Country": ""
+    },
+    {
+      "Name": "native6",
+      "Role": "native",
+      "Kind": "direct",
+      "Family": 6,
+      "Interface": "",
+      "Source": "",
+      "Proxy": "",
+      "ProxyEnv": "",
+      "ExpectedIP": "",
+      "Country": ""
+    }
+  ],
+  "Probes": [
+    {
+      "Name": "Search results",
+      "URL": "https://www.google.com/search?q=RFC+8805\u0026hl=en",
+      "Kind": "search",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube country",
+      "URL": "https://www.youtube.com/premium",
+      "Kind": "youtube-region",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Gemini web",
+      "URL": "https://gemini.google.com/app",
+      "Kind": "landing",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "AI Studio web",
+      "URL": "https://aistudio.google.com/",
+      "Kind": "landing",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube video metadata",
+      "URL": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DM7lc1UVf-VE\u0026format=json",
+      "Kind": "oembed",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube Music region page",
+      "URL": "https://music.youtube.com/",
+      "Kind": "youtube-music",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Chrome Variations country",
+      "URL": "https://clientservices.googleapis.com/chrome-variations/seed?osname=linux\u0026channel=stable",
+      "Kind": "variations-country",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Cloudflare trace",
+      "URL": "https://www.cloudflare.com/cdn-cgi/trace",
+      "Kind": "trace",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    }
+  ],
+  "EchoBefore": "https://api64.ipify.org",
+  "EchoAfter": "https://www.cloudflare.com/cdn-cgi/trace",
+  "TimeoutSeconds": 8,
+  "IntervalSeconds": 1800,
+  "ConfirmRounds": 2,
+  "RecoveryRounds": 2,
+  "RecoverySeconds": 900,
+  "Metadata": true,
+  "GeofeedFile": ""
+}

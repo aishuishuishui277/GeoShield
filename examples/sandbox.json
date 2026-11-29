@@ -1,0 +1,136 @@
+{
+  "SuspectRounds": 2,
+  "SuspectIntervalSeconds": 1800,
+  "Outlets": [
+    {
+      "Name": "native4",
+      "Kind": "direct",
+      "Role": "native",
+      "Source": "192.0.2.10",
+      "Interface": "eth0",
+      "ExpectedIP": "192.0.2.10",
+      "Family": 4,
+      "Country": "JP"
+    },
+    {
+      "Name": "native6",
+      "Kind": "direct",
+      "Role": "native",
+      "Source": "2001:db8::10",
+      "Interface": "eth0",
+      "ExpectedIP": "2001:db8::10",
+      "Family": 6,
+      "Country": "JP"
+    },
+    {
+      "Name": "warp4",
+      "Role": "candidate",
+      "Kind": "warp",
+      "Family": 4,
+      "ProxyEnv": "GS_WARP_PROXY",
+      "Country": "JP"
+    },
+    {
+      "Name": "warp6",
+      "Role": "candidate",
+      "Kind": "warp",
+      "Family": 6,
+      "ProxyEnv": "GS_WARP_PROXY",
+      "Country": "JP"
+    },
+    {
+      "Name": "owned-vps",
+      "Disabled": true,
+      "Role": "candidate",
+      "Kind": "socks5",
+      "Family": 4,
+      "ProxyEnv": "GS_OWNED_PROXY",
+      "ExpectedIP": "198.51.100.20",
+      "Country": "JP"
+    }
+  ],
+  "Probes": [
+    {
+      "Name": "Search results",
+      "URL": "https://www.google.com/search?q=RFC+8805&hl=en",
+      "Kind": "search",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube country",
+      "URL": "https://www.youtube.com/premium",
+      "Kind": "youtube-region",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube video metadata",
+      "URL": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DM7lc1UVf-VE&format=json",
+      "Kind": "oembed",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "YouTube Music region page",
+      "URL": "https://music.youtube.com/",
+      "Kind": "youtube-music",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Chrome Variations country",
+      "URL": "https://clientservices.googleapis.com/chrome-variations/seed?osname=linux&channel=stable",
+      "Kind": "variations-country",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    },
+    {
+      "Name": "Cloudflare trace",
+      "URL": "https://www.cloudflare.com/cdn-cgi/trace",
+      "Kind": "trace",
+      "Method": "",
+      "Body": "",
+      "Header": "",
+      "SecretEnv": "",
+      "SuccessPath": "",
+      "Contains": ""
+    }
+  ],
+  "EchoBefore": "https://api64.ipify.org",
+  "EchoAfter": "https://www.cloudflare.com/cdn-cgi/trace",
+  "TimeoutSeconds": 6,
+  "IntervalSeconds": 1800,
+  "ConfirmRounds": 2,
+  "RecoveryRounds": 2,
+  "RecoverySeconds": 900,
+  "Metadata": false,
+  "GeofeedFile": "",
+  "Sandbox": {
+    "Primary": "native6",
+    "Operations": [
+      "YouTube Music region page",
+      "YouTube video metadata"
+    ]
+  }
+}
