@@ -1,0 +1,9 @@
+[Unit]
+Description=GeoShield browser maintenance schedule %i
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=20min
+AccuracySec=1s
+Unit=geoshield-browser@%i.service
+[Install]
+WantedBy=timers.target

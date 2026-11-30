@@ -1,0 +1,48 @@
+{
+  "state_dir": "/var/lib/geoshield-browser/jp-v6",
+  "binary": "/opt/geoshield-browser/bin/geoshield-linux-amd64",
+  "native_config": "/etc/geoshield-browser/native.json",
+  "native_db": "/var/lib/geoshield-browser/native-db/native.db",
+  "keep_rounds": 500,
+  "jobs": [{
+    "id": "jp-v6",
+    "recovery_task": "REPLACE_WITH_VERIFIED_TASK_ID",
+    "source": "2001:db8::6",
+    "expected_ip": "2001:db8::6",
+    "interface": "eth0",
+    "family": 6,
+    "dns": "2606:4700:4700::1111",
+    "period_seconds": 1200,
+    "round_timeout_seconds": 180,
+    "chromium": "/usr/bin/chromium",
+    "device": "Desktop Chrome",
+    "viewport": { "width": 1280, "height": 800 },
+    "locale": "ja-JP",
+    "echo_before": "https://www.cloudflare.com/cdn-cgi/trace",
+    "echo_after": "https://api64.ipify.org",
+    "groups": [{
+      "name": "google_region",
+      "steps": [
+        { "action": "search", "keyword": "東京駅 歴史" },
+        { "action": "scroll", "y": 450 },
+        { "action": "read", "seconds": 5 },
+        { "action": "maps", "query": "東京駅", "latitude": 35.6812, "longitude": 139.7671, "zoom": 14, "drift_radius_meters": 300 },
+        { "action": "read", "seconds": 5 },
+        { "action": "viewport", "width": 1200, "height": 760 },
+        { "action": "maps", "query": "東京駅", "latitude": 35.6895, "longitude": 139.769, "zoom": 15, "drift_radius_meters": 300 },
+        { "action": "read", "seconds": 5 },
+        { "action": "navigate", "url": "https://about.google/" },
+        { "action": "click", "selector": "a[href='/products/'], a[href='https://about.google/products/']" },
+        { "action": "read", "seconds": 5 }
+      ]
+    }, {
+      "name": "trust_observation",
+      "steps": [
+        { "action": "navigate", "url": "https://www.wikipedia.org/" },
+        { "action": "click", "selector": "#js-link-box-ja" },
+        { "action": "scroll", "y": 350 },
+        { "action": "read", "seconds": 5 }
+      ]
+    }]
+  }]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "geoshield-browser-maintenance",
+  "version": "1.2.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "dependencies": { "playwright-core": "1.65.1" },
+  "scripts": { "test": "node --test test.cjs" }
+}

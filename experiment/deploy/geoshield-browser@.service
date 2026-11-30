@@ -1,0 +1,22 @@
+[Unit]
+Description=GeoShield isolated browser maintenance %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=geoshield-browser
+Group=geoshield-browser
+UMask=0077
+Environment=PATH=/opt/geoshield-browser/venv/bin:/opt/geoshield-browser/node/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/var/lib/geoshield-browser/%i
+ExecStart=/opt/geoshield-browser/node/bin/node /opt/geoshield-browser/maintenance.cjs tick /etc/geoshield-browser/%i.json
+TimeoutStartSec=12min
+TimeoutStopSec=15s
+KillMode=control-group
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+StateDirectory=geoshield-browser/%i
+PrivateTmp=yes
+StandardOutput=journal
+StandardError=journal
