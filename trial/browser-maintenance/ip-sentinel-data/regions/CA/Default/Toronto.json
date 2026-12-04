@@ -1,0 +1,53 @@
+{
+  "region_name": "Canada - Toronto",
+  "google_module": {
+    "base_lat": 43.6532,
+    "base_lon": -79.3832,
+    "lang_params": "hl=en&gl=CA",
+    "valid_url_suffix": "ca"
+  },
+  "trust_module": {
+    "white_urls": [
+      "https://news.google.com/rss/articles/CBMif0FVX3lxTE1MWUhWSDM3akQtNFo1M1hqWXI1QUN0d3NuR0VGMC1ENzdJRjhqcTJVdG5xeHY0cU84Nk5vaU9tWDIxRHcyWnZGcEpDRzlILWRTd1g1ZmwtaUdjclBoc3cwSlVtUjh5aEgyYXdqaENDelBtVzVXRHQ0NGVTWUxEU0E?oc=5",
+      "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZWd3SUJwcUpvbDdlYkt6M2xIbFJTX3pRbktuVVItSkJQSkd0d2tEWGRtM2VLZDY3S01nYThtTTZXUkZUWDBoVDFlaEFCT3dLWmd5cGpUWjA1VVZvSk5rMlY3c1JlWXFPU0VUeXFuUFNuMWVVeXN2S2VuUUVXcm1ncEd6a0Uxa2RqaWFneDJGYlltRk94YktkdkpXdHAyUEZ2ekZOTVM3cThjajdUSG5pRG81SVd0UThOcGFNeEVrTmZjMmNtLVRnZ25scXVLTWFKQ25LRA?oc=5",
+      "https://www.canadapost-postescanada.ca/",
+      "https://news.google.com/rss/articles/CBMieEFVX3lxTFBncUMxdVJPenAwVWNKd0ZIbjN3Sm5FTk1SVEoxSTdlNGN3LVVCTmFhNVRwOFM0YVVud0FSOFozUnlxdnRNOHdnUnY3blVpTjF4WUxJcWM0MEF6SkladElSWVZCclFPV2hHN0pUZk00SVUtdnNDU1Y3Rg?oc=5",
+      "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jU1JreW8wekhDZ1I0RUJ1WDlzNU1sNFBRTmhNTHBpdEIxd21yNEZ1V3FPWGJobWJMR2EtQmV6bzlkTGlUSThJcjZnRjVwMmYtQUl2ZnFFUnNwNHhvM3lFQVplc1FNUlF3Y3NJU1kzOU5oZFlzUmNOcnlQc2JXQQ?oc=5",
+      "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTHpZWWRaQWs1N0VBVUNWYW16NVJ1MXdERlAzejUyekQzLWp1S1BtRkdZT2t5d2hFSFQ3cFJRdW9HX0dnQnpNWml2dzNqMmVVckMwWXM2ek9yN0VWZDZfRFJYTXg2MTRvODNRWW1vcFBTYUdqSVBPaDlyUlktQzRJakl2cGRxMVROeVlodTN2SkV3UEVJSnVEd2hpalVLUzQ?oc=5",
+      "https://www.theweathernetwork.com/ca",
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZzRPRFh3UlNfZzc4MDhBOU8yVm9SZmZnOUZQamhSOWFLaDgyc0lZa3JaX212Nm10QWprR2NtcUNjMHVhYXpzMG1Sd3J6NndtSXVCZEtDeFd5d2o4bXFNamxUVThrbFlxRTdEMkZRN3pKcHVCRDF3VmN6cVRySTZTbjhRNnd5NWRlOGFJemFwNkRCOHYyODFLRDUzYU5fNFlKX2NBeWR4bnVZQQ?oc=5",
+      "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbWxpOHBacjdfMWxVVldWOFVsWDliMXk5Yy14ejhOd3kwVDgyaXlKaERwQmlCc3FqaWdxX2ItTzFSMzZJQjREX0R5UW5IbkxDZk1RMG04UlRQc2F6blU4ZGtsSlc1b3NDdUdhYklkRG1WUUdFSlFEZm45U0taX002Y2lzdU5QbGs0MnFpNW5sZC00c1lfeTdJU1ZDUFJwaGxYWTIxZW9xcFlfd1V5?oc=5",
+      "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWlM4VWFyd3FaZkxMMklHWUNVUlNPeW9mbjNmVTBLaks1Nm1xNjRRVkxIR1VwaDZ6cC1TeU5veWhRVEMtSGNfbHJLVTUzdnE0SFIzS0ZmU3JNZEhOYURQQ29kc25YZDNieUNIWHhXZFFPV0JVQTljeHlNR1FkZ1lURUVkVnNudw?oc=5",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTlFuR21QTWlaZDBabTVOWkZJX3FRcXZfZTdwaG9takFLLTREdXlrNEVLWVIzcERVQmdSOTloenZ0bU9OX0lmbTc5enRUZE9fUUM4cGZSZ0pyc1YxSzkxZ2d4Nk8zRFNMWS0xd2FRVGUyVVF4UklPS3VrSHZkX2x1NTFIZEdMdEFv?oc=5",
+      "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1RRdkNOZnBUZUNPdkphUWljSnFFcHUtaHNteU10dVR4bmtfTmNZRFNnRFBVU0xsWXA0MW5nRnhkTElWdWV5ZkFWbVpTLTE2Tk9SeFIweFV4eEd6dkFxUzhTZTNMcE91WV9tOVd0MVpMcGJCWDI1R0I0dmNEa3AxVm1GWW82Y29ud0pYc3NpOTBQMkJT?oc=5",
+      "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMVZKTWh2SVFkdDRBMmdIQ3hIT3lRNjZfWURCb0NoTjNuY2Y2TUhOT1dWaG9HSlJaRmlQRHo2dWhKMk96TWxMSVRuVWlNU0ZERTYwWmNsdXRaMDh0THNIeElQMlF0ZjQ1TDF3YnZGMWtYRm5UNnZLQ3JOcDdSOFl0bQ?oc=5",
+      "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOc0pTUVF4N0xZQlNCMjVYYlFyZVp0Tk1rSUhMX1FSbkc0b1pkbFRFUWpXWUtxSzZTdHI2UzJRUzJkS1F4ZFpoaUNrWUdVbzRscFY1V056eER4RTRJMTd4Uk5CdUh1dnNNNm4xUmtNSXprVGoweEVRT2tpRHlyLU5QRVI2cnFRejlOTUJGemFQUHZNYlJtdUE4RTllazJTVWw1M2NDc29tODA2cDl5U0pFOG5FQU1Td2gxT0tsQkpUVHpHZ2J4YldyX1F1SnBrWE5Bd3hnOU5OMFNhUQ?oc=5",
+      "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCaWQ0RGZLNU9HbERCVzduRlNHZkdobU1oSlNuUWU0NWNfLWVjTXhvaUhraTR6OUkyTlF1dzFIRURLaWdkRVRFQy1QRVRlTjJYMGw4Ymh3aTNRUGd5eDRrN19ZNTlHeVRpUllN?oc=5",
+      "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZkJUQjR2V3lrdXFGSms3MndLeHp2R09Hc25ILVA4THFaYTdiaTRLWFJQTmh0RVlQQlBDWXR6ZnVVaWxySGxzVS0zYVJmLWRlUlJrNk84MXdReW1oT29QWEJ0Mm0tNHo5MnNXN1dsVGkzdE1jV0dYaGM3Q3lNa2FVVUY1VUJud3QteEhoLUZPSUVEUHVjc001YTczMGhVSmduNkJDSXBWNXhxbGdNZU1IeHlXR3lLZE4wUldCS2hWMmpIZw?oc=5",
+      "https://www.rbcroyalbank.com/",
+      "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdHlvcnBRRlR0QzI0d3NmSy1GNkdSMnZya0tUUDlTMWRoQVBjTmxOR2JpTHJlZWdFYU80YXNrOVVGNG1DV3M1czJ5WjdURUtmX0ZzLWREdHBLaFJrWnVjU3BLOTB2N1FCRlFJTW9KZ1FNYTQtUEJ4RXZxX0dTbGgzTjdzVXlHODBrTkNSalFteDNtamc?oc=5",
+      "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSmpOelRpcDZOMXNEX0J1dThMUHY5VUphZFY4MXJZQS1FckhzMmtLeUJTZjhzcGxJU0tFaHlMX0lPWVJkdWF1WVJxMTMwRFFZSWlBZzdHS25OcGRoOTlVYjZCOXJwWXhwamdzT0ljNURjT0NHOHZjWlFPSXBLZk5vRVo2QjNXZGp0NUlhZEF3YXZkdmRVSTNZcVg2bUtOYjFmQTBmWlliRVdZVnBtT3JYdERFSGFMaWFxV1JrUWxndw?oc=5",
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSUs1WXhLZm9MQk1aM3Bhel84TWlDb1ZOdDVZY2U4TzFqblZUYlR6cjVMNmFyQnlJY1AwYnZ1UEF6UmdLTUtwcDBkS1VQTmR4c01jZGVETTZKNzJrYWpYQkdsUTl4dk9qM0t0QjBNTldYM3g5VFFkbW12dGFjUF9rMnFocXJSdmFCOVE5eUhCUUJQS1E5bG1adUZWVFI4SW5kM2RpetIBqgFBVV95cUxOZWRoWTdGNVJpel9sdG5wYUc2NXlMQmpCRWR2UjB4UWxldUJHdWF1WEZoSURnSTBWbGI4WUVYdk1lTEptR2xWNklyQjlHbC1DRkY5X1ZfS3kxd1ZHS0dveUZIWHhYRHpUdWxESTRHZV8xYjdqUDJqYkJGdDBWcHRkUEVnREdmcWdQb1VGdnVqUHRZNlM0aXRUWm1WOFA4YmFJRVZ3Nm55aGpidw?oc=5",
+      "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IdURKNXlCRXo1S3NFbDByUVlFTDk1ZVJLYU9RbHAwZkZnaVFpeXhiX0M0alNWOTBiR0VWd3FqZ0xMMC1yaF9GRjlOM3ZueFpIYVhYTGdGaUNrRUxHT2s5ZlhCRHZYUFlNa3FHUWZYSWY?oc=5",
+      "https://news.google.com/rss/articles/CBMilwFBVV95cUxNa2ljMnBUcFBaTnhvNTBuc25jQ0JBY3d6OFhhUWtrWHczY2JIakJsVmZzWGhtWE1PVVVNS3NuYktvMUJUUFBTLTNXN28tSUx2V0VZU1E5bnREeUpjUTkwU2Y3N3cyRGdtZmZfRU9yT295MzZvemFPY2JZNEFnSEdDVWx1eHFmWXVudXZGeGlQWktlYTN4TGNz?oc=5",
+      "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUmRpRGhVcHpzT19Mc0tRWXlCalFfZVFlVTVhY1NJNThfbmVQQV9fTG5IdXFHWTN4anhYbHhIbXFKanZ0SXhyb2tRRGU2U3ZsTDlfc25vMmJwclluZzFqYkhadE8wTG9acnU2WW5yUlA5M0JIaGlGU2lmMG9sbG9wZHhEbThpXzFKdTVxM0JpMTlPckdOZzBMbUpNVDdVS1MzT0E?oc=5",
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTE1TNmRNY3lKNjBVdFJqRjBnS0UwclA2SS1wTkNxcHhxSG5XSjQybWVZMndwTTRINS1JdUJ2c0R5ME5jbUNFSFlFZW5NMmo2ejBSaDhIaWNDQ3padFE5cFcyUGNoTFV0WkNoWHB0MG5iazdRb1lzb1FyTHZB?oc=5",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNzliOHpRNnM2SE1BOHl1LTRZdUtBdHluLXFtMFVlUFJYekRoMkJlZGpyRXljM08zR0VCczBFVmxKNFV2SmhkTDlCa09pbmZvTzBTcnBHRGpubHVueXM2X0w3Y1RwN2k0bi13c0RONzFoWVZQRE0wUW92ZWtIUjYwRzFGSmM?oc=5",
+      "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeVlYUkNoYVpsMmUyR3l5ZDZ3VF9USXdsY2JCYnFYZFV4emZtSWI4NmFCcGxpVmJSUTUwV3FLT0NKaDZDejlWYnpYRGdwbk9JM3hnQVN6NjMtUS0yZE1TeVFFQ3JXMGltdi04dmRNeGpvdHV1a3J6MTc4RlQ0N3ljTHlGVXdldw?oc=5",
+      "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kMVFvak5Nbkw3NnlqaDMxWWt6UG00VDJ5ZTZTalBJcDhrQ2hsaXpQaHMydlFOcGJxXzZzMjBuZFN0UVpJRVJPOWRxVl9FMEYtRTJuNVFLRUFRZndCRGFQU1A4X09NbXhTSF9yVjh1U0hyb05XN1JyWQ?oc=5",
+      "https://www.canada.ca/en.html",
+      "https://www.cra-arc.gc.ca/",
+      "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwaElXV3ZvX2wweGhNSlRxcXE2Y051VEtxZGNIaXFnUjdLQldVRm9yc1U0a1RzVHBXQ3VvSUFIck1oTmcwZGlQTnFoS1p6UnFnX2R2OU9MOURiTGs?oc=5"
+    ],
+    "static_urls": [
+      "https://www.cra-arc.gc.ca/",
+      "https://www.amazon.ca/",
+      "https://www.rbcroyalbank.com/",
+      "https://www.td.com/",
+      "https://www.utoronto.ca/",
+      "https://www.theweathernetwork.com/ca",
+      "https://www.canadapost-postescanada.ca/",
+      "https://www.canada.ca/en.html"
+    ]
+  }
+}

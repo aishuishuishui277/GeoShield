@@ -136,3 +136,14 @@ Pixel 7 设备、429 与可见挑战停止后续导航、1200 秒调度与后置
 | 公开维护请求 | 12（2 轮 × 6） |
 | 独立地域探测 | 0（被拒路径按设计跳过） |
 | 正式纠偏提交 | 0 |
+
+## 10. IP-Sentinel Google 纠偏复刻（本轮新增）
+
+| 项 | 结果 |
+|---|---|
+| 来源 | `hotyue/IP-Sentinel` `core/mod_google.sh` v4.2.3（430 行） |
+| 逐条对照 | `docs/IP-SENTINEL-GOOGLE-CORRECTION.md`，34 个行为点全部保留，1 处标注不适用 |
+| 数据资产 | 原样复制：UA 池 4000 行、关键词 32 个池、地区 69 个 JSON |
+| 哈希锚定 | 自实现 POSIX `cksum`，与系统 `cksum` 对 4 个向量逐一致 |
+| 受控验证 | `google_correction.test.cjs` **12/12 通过**（专用账号 + 真实 Chromium + 本地 fixture） |
+| 线上状态 | **未启用**：出口 429 暂停中，挂载会立即产生 5-8 次站点请求与 3 次探针 |

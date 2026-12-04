@@ -10,6 +10,13 @@ const { chromium, devices } = require('playwright-core');
 const exec = promisify(execFile);
 const stamp = () => new Date().toISOString();
 
+// IP-Sentinel Google 区域纠偏（可选模块，仅在 job.correction 存在时加载）
+let correctionModule = null;
+function correctionEngine() {
+  if (!correctionModule) correctionModule = require('./google_correction.cjs');
+  return correctionModule;
+}
+
 function database(root) {
   fs.mkdirSync(root, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path.join(root, 'maintenance.db'));
@@ -46,6 +53,18 @@ function validate(job) {
       if (step.action === 'maps') mapCenter(step, () => 0);
       if (step.referer) webURL(step.referer);
       if (step.action === 'read' && !(step.seconds >= 0 && step.seconds <= 60)) throw Error('reading interval must be 0..60 seconds');
+    }
+  }
+  if (job.correction) {
+    const c = job.correction;
+    if (!/^[A-Z]{2}$/.test(String(c.region_code || ''))) throw Error('correction region_code must be a two-letter code');
+    const dataDir = c.data_dir || path.join(__dirname, 'ip-sentinel-data');
+    if (!fs.existsSync(path.join(dataDir, 'user_agents.txt'))) throw Error('correction user agent pool missing');
+    if (!fs.existsSync(path.join(dataDir, 'keywords', 'kw_' + c.region_code + '.txt'))) throw Error('correction keyword pool missing');
+    if (!fs.existsSync(path.join(dataDir, 'regions', c.region_code))) throw Error('correction region data missing');
+    if (c.sleep_min !== undefined || c.sleep_max !== undefined) {
+      const lo = c.sleep_min, hi = c.sleep_max;
+      if (!(lo >= 0 && hi >= lo && hi <= 600)) throw Error('correction sleep range must be 0..600 seconds');
     }
   }
 }
@@ -304,6 +323,23 @@ async function tick(config, dependencies = {}) {
             break;
           }
         }
+        if (job.correction && !row.groups.some(group => group.blocked)) {
+          try {
+            const engine = dependencies.correction || correctionEngine().correction;
+            const { plan } = await engine(Object.assign({}, job.correction, {
+              source: job.source, family: job.family, interface: job.interface,
+              dns: job.correction.dns || job.dns,
+              public_ip: job.correction.public_ip || job.expected_ip,
+              state_dir: config.state_dir, chromium: job.chromium
+            }), dependencies.correctionDeps || {});
+            row.correction = plan;
+            if (typeof plan.status === 'string' && plan.status.startsWith('❌')) {
+              db.prepare('UPDATE jobs SET paused=1 WHERE id=?').run(job.id);
+            }
+          } catch (error) {
+            row.errors.push({ at: stamp(), category: 'technical', stage: 'correction', raw: error.message });
+          }
+        }
       } catch (error) { row.errors.push({ at: stamp(), category: 'technical', stage: 'maintenance', raw: error.message }); }
       finally { transport?.stop(); }
       // A refused path remains stopped. Other completed and failed rounds get their independent post-probe.
@@ -343,7 +379,7 @@ async function main() {
   } finally { db.close(); }
 }
 
-module.exports = { browserGroup, tick, database, lock, validate, equalIP, urlFor, mapCenter };
+module.exports = { browserGroup, tick, database, lock, validate, equalIP, urlFor, mapCenter, correctionEngine };
 if (require.main === module) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {
   console.error(JSON.stringify({ at: stamp(), category: 'technical', stage: 'CLI', raw: error.stack })); process.exitCode = 1;
 });

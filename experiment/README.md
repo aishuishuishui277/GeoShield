@@ -23,6 +23,14 @@
 | `acceptance/RUNBOOK.md` | 部署、验证、暂停、回滚操作手册 |
 | `REVIEW.md` | 本轮核心代码审查记录与结论 |
 
+## IP-Sentinel Google 纠偏
+
+`trial/browser-maintenance/google_correction.cjs` 完整复刻
+`hotyue/IP-Sentinel` 的 `core/mod_google.sh` v4.2.3（430 行），数据资产原样随包：
+UA 池 4000 行、关键词 32 个池、地区 69 个 JSON。逐条对照见
+[`docs/IP-SENTINEL-GOOGLE-CORRECTION.md`](../docs/IP-SENTINEL-GOOGLE-CORRECTION.md)，
+受控用例见 `google_correction.test.cjs`（12/12）。
+
 ## 复现实验二进制
 
 本分支的 `main.go` 等 Go 文件取自 `main`（v1.2.0）。本次实测的 `geoshield` 二进制
